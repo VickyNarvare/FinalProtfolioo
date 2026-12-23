@@ -28,7 +28,6 @@ import {
 } from 'react-icons/si';
 import { VscVscode } from 'react-icons/vsc';
 import { Container } from '../../../shared/components/Container';
-import { Mask } from '../../../shared/components/Mask';
 import { Reveal } from '../../../shared/components/Reveal';
 import { skills } from '../data/skills';
 
@@ -75,11 +74,11 @@ export const SkillsStack = () => (
     <Container>
       <div className="grid gap-8 border-b border-border pb-8 md:grid-cols-12 md:items-end md:pb-10">
         <div className="md:col-span-8">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-primary">
+          <p className="font-mono text-[11px] tracking-[0.12em] text-primary">
             Skills
           </p>
-          <h1 className="mt-3 max-w-3xl text-5xl font-semibold leading-[0.9] tracking-[-0.02em] md:text-7xl">
-            <Mask>Tools I build with.</Mask>
+          <h1 className="mt-3 max-w-3xl text-5xl font-semibold leading-[0.9] tracking-tight md:text-7xl">
+            Tools I build with
           </h1>
         </div>
         <p className="max-w-sm leading-relaxed text-font-muted md:col-span-4 md:pb-2">
@@ -93,19 +92,19 @@ export const SkillsStack = () => (
           <div className="lg:sticky lg:top-28">
             <dl className="border-t border-border">
               <div className="flex items-baseline justify-between gap-4 border-b border-border py-3">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-font-light">
+                <dt className="font-mono text-[10px] tracking-[0.12em] text-font-light">
                   Technologies
                 </dt>
                 <dd className="text-sm text-font">{technologyCount}</dd>
               </div>
               <div className="flex items-baseline justify-between gap-4 border-b border-border py-3">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-font-light">
+                <dt className="font-mono text-[10px] tracking-[0.12em] text-font-light">
                   Areas
                 </dt>
                 <dd className="text-sm text-font">{groups.length}</dd>
               </div>
               <div className="border-b border-border py-3">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-font-light">
+                <dt className="font-mono text-[10px] tracking-[0.12em] text-font-light">
                   Core stack
                 </dt>
                 <dd className="mt-2 text-sm leading-relaxed text-font">
@@ -121,7 +120,7 @@ export const SkillsStack = () => (
 
             <Link
               to="/projects"
-              className="mt-6 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-primary underline-offset-4 hover:underline"
+              className="mt-6 inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] text-primary underline-offset-4 hover:underline"
             >
               See them in the work
               <span aria-hidden="true">→</span>
@@ -129,53 +128,46 @@ export const SkillsStack = () => (
           </div>
         </Reveal>
 
-        <div className="md:col-span-8">
+        <div className="grid gap-5 md:col-span-8">
           {groups.map(([group, items], index) => (
             <Reveal
               as="section"
               key={group}
               delay={Math.min(index * 0.04, 0.16)}
               y={20}
-              className="border-t border-border py-7 first:border-t-0 first:pt-0"
+              className="bento-card rounded-2xl p-6 md:p-7"
             >
-              <div className="flex items-baseline gap-4">
-                <span className="font-mono text-[10px] text-font-light">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">
-                  {group}
-                </h2>
-                <span
-                  aria-hidden="true"
-                  className="h-px flex-1 bg-border"
-                />
-                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-font-light">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex size-7 items-center justify-center rounded-md border border-primary/25 bg-accent-soft font-mono text-[10px] font-semibold tabular-nums text-primary">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">
+                    {group}
+                  </h2>
+                </div>
+                <span className="rounded-full border border-border bg-background px-2.5 py-0.5 font-mono text-[10px] tabular-nums tracking-[0.1em] text-font-light">
                   {items.length} tools
                 </span>
               </div>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-font-muted">
                 {groupNotes[group]}
               </p>
-              <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2.5">
+              <ul className="mt-5 flex flex-wrap gap-2">
                 {items.map((item) => {
                   const Icon = skillIcons[item];
 
                   return (
                     <li
                       key={item}
-                      className="inline-flex items-center gap-2 text-sm text-font"
+                      className="group inline-flex items-center gap-2 rounded-lg border border-border bg-background px-3 py-1.5 text-sm text-font transition-all duration-150 hover:border-primary/50 hover:bg-accent-soft"
                     >
                       {Icon ? (
                         <Icon
                           aria-hidden="true"
-                          className="size-4 shrink-0 text-primary"
+                          className="size-4 shrink-0 text-font-muted transition-colors duration-150 group-hover:text-primary"
                         />
-                      ) : (
-                        <span
-                          aria-hidden="true"
-                          className="size-1 bg-primary"
-                        />
-                      )}
+                      ) : null}
                       {item}
                     </li>
                   );

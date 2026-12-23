@@ -1,8 +1,8 @@
 import type { IconType } from 'react-icons';
 import { FaGithub, FaLinkedinIn, FaWhatsapp } from 'react-icons/fa6';
-import { FiArrowUpRight, FiMail } from 'react-icons/fi';
+import { LuArrowUpRight, LuMail } from 'react-icons/lu';
 import { Container } from '../../../shared/components/Container';
-import { Mask } from '../../../shared/components/Mask';
+import { CopyEmailButton } from '../../../shared/components/CopyEmailButton';
 import { Reveal } from '../../../shared/components/Reveal';
 import { contact } from '../../../shared/data/site';
 
@@ -49,11 +49,11 @@ export const ContactHero = () => (
     <Container>
       <div className="grid gap-8 border-b border-border pb-8 md:grid-cols-12 md:items-end md:pb-10">
         <div className="md:col-span-7">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-primary">
+          <p className="font-mono text-[11px] tracking-[0.12em] text-primary">
             Contact
           </p>
-          <h1 className="mt-3 text-[clamp(3.5rem,14vw,10rem)] font-semibold leading-[0.82] tracking-[-0.02em]">
-            <Mask>Let&apos;s talk.</Mask>
+          <h1 className="mt-3 text-[clamp(3.5rem,14vw,10rem)] font-semibold leading-[0.82] tracking-tight">
+            Let&apos;s talk
           </h1>
         </div>
         <p className="max-w-md text-lg leading-relaxed text-font-muted md:col-span-5 md:pb-3">
@@ -69,9 +69,9 @@ export const ContactHero = () => (
             {details.map((item) => (
               <div
                 key={item.label}
-                className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 border-b border-border py-3.5 text-sm"
+                className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 border-b border-border py-4 text-sm"
               >
-                <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-font-light">
+                <dt className="font-mono text-[10px] tracking-[0.12em] text-font-light">
                   {item.label}
                 </dt>
                 <dd className="text-font">{item.value}</dd>
@@ -85,65 +85,68 @@ export const ContactHero = () => (
         </Reveal>
 
         <Reveal as="div" delay={0.08} className="min-w-0 md:col-span-7">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-primary">
+          <p className="font-mono text-[11px] tracking-[0.12em] text-primary">
             Start with email
           </p>
           <a
             href={`mailto:${contact.email}`}
             className="group mt-3 flex items-baseline justify-between gap-4 border-b border-border pb-5"
           >
-            <span className="min-w-0 text-[clamp(1rem,4.6vw,1.125rem)] font-semibold tracking-tight transition-colors [overflow-wrap:anywhere] group-hover:text-primary sm:text-2xl lg:text-3xl">
+            <span className="min-w-0 text-[clamp(1rem,4.6vw,1.125rem)] font-semibold tracking-tight transition-colors duration-150 [overflow-wrap:anywhere] group-hover:text-primary sm:text-2xl lg:text-3xl">
               {contact.email}
             </span>
-            <FiArrowUpRight
+            <LuArrowUpRight
               aria-hidden="true"
-              className="shrink-0 text-font-light transition-[transform,color] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
+              size={18}
+              className="shrink-0 text-font-light transition-[transform,color] duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
             />
           </a>
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <CopyEmailButton email={contact.email} label="Copy email address" />
+            <a
+              href={`mailto:${contact.email}`}
+              className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-border bg-background-card px-3 py-1.5 font-mono text-[11px] tracking-[0.06em] text-font-muted transition-colors duration-150 hover:border-primary/50 hover:bg-accent-soft hover:text-primary"
+            >
+              <LuMail aria-hidden="true" size={14} />
+              Open mail app
+            </a>
+          </div>
           <p className="mt-3 text-sm text-font-muted">
             The most reliable way to reach me. Include the goal, scope and any
             deadline you have in mind.
           </p>
 
-          <p className="mt-10 font-mono text-[10px] uppercase tracking-[0.16em] text-font-light">
+          <p className="mt-10 font-mono text-[10px] uppercase tracking-[0.12em] text-font-light">
             Elsewhere
           </p>
-          <div className="mt-2 border-t border-border">
+          <div className="mt-3 grid gap-3">
             {channels.map(({ title, subtitle, href, icon: Icon }) => (
               <a
                 key={title}
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-4 border-b border-border py-4"
+                className="bento-card group flex items-center gap-4 rounded-xl px-4 py-3.5"
               >
-                <Icon
-                  aria-hidden="true"
-                  className="text-lg text-font-light transition-colors group-hover:text-primary"
-                />
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-font-muted transition-colors duration-150 group-hover:border-primary/50 group-hover:bg-accent-soft group-hover:text-primary">
+                  <Icon aria-hidden="true" className="text-base" />
+                </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-semibold text-font transition-colors group-hover:text-primary">
+                  <span className="block text-sm font-semibold text-font transition-colors duration-150 group-hover:text-primary">
                     {title}
                   </span>
                   <span className="block text-sm text-font-muted">
                     {subtitle}
                   </span>
                 </span>
-                <FiArrowUpRight
+                <LuArrowUpRight
                   aria-hidden="true"
-                  className="shrink-0 text-font-light transition-[transform,color] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
+                  size={16}
+                  className="shrink-0 text-font-light transition-[transform,color] duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
                 />
               </a>
             ))}
           </div>
-
-          <a
-            href={`mailto:${contact.email}`}
-            className="mt-8 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-font-muted transition-colors hover:text-primary"
-          >
-            <FiMail aria-hidden="true" size={14} />
-            Email me directly
-          </a>
         </Reveal>
       </div>
     </Container>

@@ -14,11 +14,16 @@ export const ProjectPreview = ({
     <img
       src={p.image}
       alt={p.imageAlt ?? `${p.name} preview`}
+      width={780}
+      height={400}
       loading={priority ? 'eager' : 'lazy'}
       fetchPriority={priority ? 'high' : 'auto'}
       decoding="async"
       draggable={false}
-      className={cn('aspect-[1.95/1] w-full object-cover', className)}
+      className={cn(
+        'aspect-[1.95/1] w-full object-cover transition-transform duration-500 ease-out',
+        className
+      )}
     />
   ) : (
     <div

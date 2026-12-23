@@ -13,11 +13,11 @@ export const RouteError = () => {
 
   return (
     <Container className="flex min-h-svh flex-col justify-center py-24">
-      <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary">
+      <p className="font-mono text-xs tracking-[0.12em] text-primary">
         Error
       </p>
       <h1 className="mt-4 text-5xl font-semibold tracking-[-0.02em] md:text-7xl">
-        Something broke.
+        Something broke
       </h1>
       <p className="mt-4 max-w-lg text-lg text-font-muted">
         The page couldn&apos;t load. This is usually a stale build or a brief
@@ -32,13 +32,13 @@ export const RouteError = () => {
         <Button href="/" variant="solid">
           Back to home
         </Button>
-        <button
-          type="button"
-          onClick={() => window.location.reload()}
-          className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border bg-background-card px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-font shadow-sm transition-[background-color,border-color,color,box-shadow,transform] duration-300 ease-out hover:-translate-y-0.5 hover:border-primary/60 hover:bg-primary/10 hover:text-primary hover:shadow-lg hover:shadow-primary/15 active:translate-y-0"
-        >
-          Reload page
-        </button>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="inline-flex min-h-10 items-center justify-center rounded-lg border border-border bg-background-card px-4 py-2 font-mono text-sm font-medium transition-[background-color,border-color,color] duration-150 text-font hover:border-border-primary hover:text-primary"
+          >
+            Reload page
+          </button>
       </div>
     </Container>
   );

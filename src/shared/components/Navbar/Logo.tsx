@@ -1,30 +1,26 @@
 import { Link } from 'react-router';
+
 const Logo = () => {
   return (
     <Link
       to="/"
-      className="group flex shrink-0 cursor-pointer items-center gap-3"
+      className="group flex shrink-0 cursor-pointer items-center gap-2.5"
       aria-label="Vicky Narvare - Home"
     >
-      <div className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-background-card shadow-sm transition-all duration-300 group-hover:border-primary group-hover:bg-background-secondary">
-        <span className="text-sm font-black tracking-[-0.12em] text-font">
-          V<span className="text-primary-dark">N</span>
-        </span>
-        <span
-          aria-hidden="true"
-          className="absolute bottom-1.5 right-1.5 size-1 rounded-full bg-primary transition-transform duration-300 group-hover:scale-150"
-        />
-      </div>
-
-      <div className="hidden whitespace-nowrap sm:block">
-        <p className="text-[0.95rem] font-bold leading-none tracking-tight text-font">
+      <span
+        aria-hidden="true"
+        className="flex h-8 w-8 items-center justify-center rounded-lg border border-primary/35 bg-background-card font-heading text-xs font-semibold tracking-tight text-font shadow-[0_0_20px_-8px_var(--color-primary)] transition-all duration-200 group-hover:border-primary group-hover:bg-accent-soft"
+      >
+        V<span className="text-gradient">N</span>
+      </span>
+      <span className="flex shrink-0 flex-col leading-none">
+        <span className="font-heading text-[0.98rem] font-semibold tracking-tight text-font transition-colors duration-150 group-hover:text-primary">
           Vicky Narvare
-        </p>
-
-        <p className="mt-1 text-[10px] font-medium uppercase tracking-[0.16em] text-font-light">
+        </span>
+        <span className="mt-0.5 font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-font-light">
           MERN Developer
-        </p>
-      </div>
+        </span>
+      </span>
     </Link>
   );
 };

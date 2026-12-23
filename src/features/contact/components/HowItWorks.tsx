@@ -28,8 +28,8 @@ export const HowItWorks = () => (
     <Container>
       <SectionHeading
         size="md"
-        label="process"
-        lines={['What happens next.']}
+        label="Process"
+        lines={['What happens next']}
       />
       <div className="grid gap-10 md:grid-cols-3">
         {steps.map((step, index) => (
@@ -38,7 +38,7 @@ export const HowItWorks = () => (
             delay={index * 0.08}
             className="border-t border-border pt-6"
           >
-            <span className="font-mono text-xs text-font-light">
+            <span className="inline-flex size-8 items-center justify-center rounded-md border border-primary/25 bg-accent-soft font-mono text-xs font-semibold text-primary">
               {step.number}
             </span>
             <h3 className="mt-6 text-2xl font-semibold tracking-[-0.02em]">

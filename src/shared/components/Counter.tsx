@@ -1,5 +1,5 @@
 import { animate, useInView, useReducedMotion } from 'motion/react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 /**
  * Counts up to a number when the stat enters the viewport. The accessible
@@ -22,18 +22,28 @@ export const Counter = ({
   className?: string;
 }) => {
   const ref = useRef<HTMLSpanElement>(null);
+  const numberRef = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
   const reduceMotion = useReducedMotion();
-  const [display, setDisplay] = useState(0);
 
   useEffect(() => {
-    if (!inView || reduceMotion) return;
+    const element = numberRef.current;
+    if (!element) return;
 
+    if (reduceMotion) {
+      element.textContent = String(value);
+      return;
+    }
+    if (!inView) return;
+
+    element.textContent = '0';
     const controls = animate(0, value, {
       duration,
       delay,
       ease: [0.22, 1, 0.36, 1],
-      onUpdate: (latest) => setDisplay(Math.round(latest)),
+      onUpdate: (latest) => {
+        element.textContent = String(Math.round(latest));
+      },
     });
 
     return () => controls.stop();
@@ -43,7 +53,7 @@ export const Counter = ({
     <span ref={ref} className={className}>
       <span aria-hidden="true">
         {prefix}
-        {reduceMotion ? value : display}
+        <span ref={numberRef}>{reduceMotion ? value : 0}</span>
         {suffix}
       </span>
       <span className="sr-only">

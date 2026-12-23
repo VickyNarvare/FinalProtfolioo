@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { LuArrowUp } from 'react-icons/lu';
 import { Container } from '../shared/components/Container';
 import { navigation } from '../shared/components/Navbar/Navigation';
 import { contact } from '../shared/data/site';
@@ -10,18 +11,30 @@ const socials = [
 ];
 
 export const Footer = () => (
-  <footer className="border-t border-border py-12">
+  <footer className="border-t border-border bg-background-secondary/40 py-14">
     <Container>
       <div className="grid gap-10 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-4">
-          <p className="text-2xl font-semibold tracking-[-0.02em]">
-            Vicky Narvare
-          </p>
-          <p className="mt-1 text-sm text-font-muted">
+          <div className="flex items-center gap-2.5">
+            <span
+              aria-hidden="true"
+              className="flex h-7 w-7 items-center justify-center rounded-md border border-primary/30 bg-background-card font-heading text-[11px] font-semibold tracking-tight text-font"
+            >
+              V<span className="text-gradient">N</span>
+            </span>
+            <p className="font-heading text-xl font-semibold tracking-[-0.02em]">
+              Vicky Narvare
+            </p>
+          </div>
+          <p className="mt-3 text-sm text-font-muted">
             Full-stack developer building for the web · Indore, India
           </p>
-          <p className="mt-4 font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-font-light">
-            Available for freelance &amp; full-time work
+          <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-border bg-background-card px-3 py-1 font-mono text-[10px] tracking-[0.1em] text-font-muted">
+            <span
+              aria-hidden="true"
+              className="status-dot size-1.5 rounded-full bg-primary"
+            />
+            Available for freelance &amp; full-time
           </p>
         </div>
 
@@ -33,7 +46,7 @@ export const Footer = () => (
             <Link
               key={item.href}
               to={item.href}
-              className="font-mono text-[10px] uppercase tracking-[0.12em] text-font-muted transition-colors hover:text-font"
+              className="font-mono text-[11px] tracking-[0.1em] text-font-muted transition-colors duration-150 hover:text-primary"
             >
               {item.label}
             </Link>
@@ -43,18 +56,18 @@ export const Footer = () => (
         <div className="md:col-span-4 md:text-right">
           <a
             href={`mailto:${contact.email}`}
-            className="inline-block break-all text-base font-semibold text-font transition-colors hover:text-primary-dark md:text-lg"
+            className="inline-block break-all font-heading text-base font-semibold text-font transition-colors duration-150 hover:text-primary md:text-lg"
           >
             {contact.email}
           </a>
-          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.14em] text-font-muted md:justify-end">
+          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11px] tracking-[0.1em] text-font-muted md:justify-end">
             {socials.map((social) => (
               <a
                 key={social.label}
                 href={social.href}
                 target="_blank"
                 rel="noreferrer"
-                className="transition-colors hover:text-font"
+                className="transition-colors duration-150 hover:text-primary"
               >
                 {social.label}
               </a>
@@ -63,15 +76,19 @@ export const Footer = () => (
         </div>
       </div>
 
-      <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5 font-mono text-[10px] uppercase tracking-[0.14em] text-font-light">
+      <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6 font-mono text-[10px] tracking-[0.12em] text-font-light">
         <p>© 2026 Vicky Narvare</p>
         <p>Built with React, TypeScript &amp; Tailwind CSS</p>
         <a
           href="#main"
-          className="inline-flex items-center gap-1.5 transition-colors hover:text-font"
+          className="group inline-flex items-center gap-1.5 transition-colors duration-150 hover:text-primary"
         >
           Back to top
-          <span aria-hidden="true">↑</span>
+          <LuArrowUp
+            aria-hidden="true"
+            size={14}
+            className="transition-transform duration-150 group-hover:-translate-y-0.5"
+          />
         </a>
       </div>
     </Container>

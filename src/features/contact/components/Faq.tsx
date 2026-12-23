@@ -9,8 +9,8 @@ export const Faq = () => (
     <Container>
       <SectionHeading
         size="md"
-        label="faq"
-        lines={['Answers before we talk.']}
+        label="Faq"
+        lines={['Answers before we talk']}
       />
       <Reveal y={20}>
         <Accordion items={faq} />
@@ -18,7 +18,7 @@ export const Faq = () => (
           Still have a question?{' '}
           <a
             href={`mailto:${contact.email}`}
-            className="text-primary-dark underline decoration-border underline-offset-4 transition-colors hover:decoration-current"
+            className="text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary-dark hover:decoration-current"
           >
             Email me directly
           </a>

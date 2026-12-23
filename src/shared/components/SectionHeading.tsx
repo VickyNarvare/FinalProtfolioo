@@ -22,12 +22,13 @@ export const SectionHeading = ({
   className?: string;
 }) => (
   <div className={cn('mb-10 md:mb-14', className)}>
-    <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-primary">
+    <p className="inline-flex items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-primary">
+      <span aria-hidden="true" className="h-px w-6 bg-gradient-to-r from-primary to-secondary-accent" />
       {label}
     </p>
     <Heading
       className={cn(
-        'mt-3 max-w-4xl font-semibold tracking-[-0.02em]',
+        'mt-3.5 max-w-4xl font-semibold tracking-[-0.025em]',
         sizes[size]
       )}
     >

@@ -1,6 +1,16 @@
 import { useEffect } from 'react';
-import { projects } from '../../features/projects/data/projects';
+import type { Project } from '../../types/project';
 import { contact, faq } from '../data/site';
+
+let projectsBySlug: Map<string, Project> | null = null;
+
+const getProjectBySlug = async (slug: string): Promise<Project | undefined> => {
+  if (!projectsBySlug) {
+    const { projects } = await import('../../features/projects/data/projects');
+    projectsBySlug = new Map(projects.map((project) => [project.slug, project]));
+  }
+  return projectsBySlug.get(slug);
+};
 
 const siteUrl = 'https://vicky-narvare.vercel.app';
 const defaultDescription =
@@ -120,135 +130,149 @@ const websiteSchema = {
 
 export const Seo = ({ pathname }: { pathname: string }) => {
   useEffect(() => {
+    let cancelled = false;
+
     const normalizedPath =
       pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
 
-    const project = projects.find(
-      (p) => normalizedPath === `/projects/${p.slug}`
-    );
+    const applySeo = (project: Project | undefined) => {
+      const meta =
+        pageMeta[normalizedPath] ??
+        (project
+          ? {
+              title: `${project.name} — ${project.category} Case Study | Vicky Narvare`,
+              description: truncate(
+                `${project.subtitle ?? project.description}. Built with ${project.tech.join(', ')}.`
+              ),
+            }
+          : notFoundMeta);
 
-    const meta =
-      pageMeta[normalizedPath] ??
-      (project
-        ? {
-            title: `${project.name} — ${project.category} Case Study | Vicky Narvare`,
-            description: truncate(
-              `${project.subtitle ?? project.description}. Built with ${project.tech.join(', ')}.`
-            ),
-          }
-        : notFoundMeta);
+      const isNotFound = !pageMeta[normalizedPath] && !project;
+      const canonicalUrl = `${siteUrl}${
+        normalizedPath === '/' ? '/' : normalizedPath
+      }`;
 
-    const isNotFound = !pageMeta[normalizedPath] && !project;
-    const canonicalUrl = `${siteUrl}${
-      normalizedPath === '/' ? '/' : normalizedPath
-    }`;
+      document.title = meta.title;
+      setMeta('name', 'description', meta.description);
+      setMeta('name', 'robots', isNotFound ? 'noindex, follow' : 'index, follow');
+      setMeta('property', 'og:type', project ? 'article' : 'website');
+      setMeta('property', 'og:site_name', 'Vicky Narvare');
+      setMeta('property', 'og:locale', 'en_IN');
+      setMeta('property', 'og:title', meta.title);
+      setMeta('property', 'og:description', meta.description);
+      setMeta('property', 'og:url', canonicalUrl);
+      setMeta('name', 'twitter:card', 'summary');
+      setMeta('name', 'twitter:title', meta.title);
+      setMeta('name', 'twitter:description', meta.description);
 
-    document.title = meta.title;
-    setMeta('name', 'description', meta.description);
-    setMeta('name', 'robots', isNotFound ? 'noindex, follow' : 'index, follow');
-    setMeta('property', 'og:type', project ? 'article' : 'website');
-    setMeta('property', 'og:site_name', 'Vicky Narvare');
-    setMeta('property', 'og:locale', 'en_IN');
-    setMeta('property', 'og:title', meta.title);
-    setMeta('property', 'og:description', meta.description);
-    setMeta('property', 'og:url', canonicalUrl);
-    setMeta('name', 'twitter:card', 'summary');
-    setMeta('name', 'twitter:title', meta.title);
-    setMeta('name', 'twitter:description', meta.description);
+      let canonical = document.head.querySelector<HTMLLinkElement>(
+        'link[rel="canonical"]'
+      );
+      if (!canonical) {
+        canonical = document.createElement('link');
+        canonical.rel = 'canonical';
+        document.head.appendChild(canonical);
+      }
+      canonical.href = canonicalUrl;
 
-    let canonical = document.head.querySelector<HTMLLinkElement>(
-      'link[rel="canonical"]'
-    );
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.rel = 'canonical';
-      document.head.appendChild(canonical);
+      setJsonLd('person', personSchema);
+      setJsonLd('website', websiteSchema);
+
+      if (project) {
+        setJsonLd('project', {
+          '@context': 'https://schema.org',
+          '@type': 'CreativeWork',
+          name: project.name,
+          description: project.description,
+          url: `${siteUrl}/projects/${project.slug}`,
+          image: project.image ? `${siteUrl}${project.image}` : undefined,
+          author: { '@type': 'Person', name: 'Vicky Narvare' },
+          creator: { '@type': 'Person', name: 'Vicky Narvare' },
+          keywords: project.tech.join(', '),
+          genre: project.category,
+        });
+        setJsonLd('breadcrumb', {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            {
+              '@type': 'ListItem',
+              position: 1,
+              name: 'Home',
+              item: `${siteUrl}/`,
+            },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'Projects',
+              item: `${siteUrl}/projects`,
+            },
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: project.name,
+              item: `${siteUrl}/projects/${project.slug}`,
+            },
+          ],
+        });
+      } else {
+        document.head.querySelector('script[data-seo="project"]')?.remove();
+        document.head.querySelector('script[data-seo="breadcrumb"]')?.remove();
+      }
+
+      if (normalizedPath === '/about') {
+        setJsonLd('about-page', {
+          '@context': 'https://schema.org',
+          '@type': 'AboutPage',
+          name: pageMeta['/about'].title,
+          description: pageMeta['/about'].description,
+          url: `${siteUrl}/about`,
+          mainEntity: personEntity,
+        });
+      } else {
+        document.head.querySelector('script[data-seo="about-page"]')?.remove();
+      }
+
+      if (normalizedPath === '/contact') {
+        setJsonLd('contact-page', {
+          '@context': 'https://schema.org',
+          '@type': 'ContactPage',
+          name: pageMeta['/contact'].title,
+          description: pageMeta['/contact'].description,
+          url: `${siteUrl}/contact`,
+          mainEntity: personEntity,
+        });
+        setJsonLd('faq', {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faq.map((item) => ({
+            '@type': 'Question',
+            name: item.title,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: item.desc,
+            },
+          })),
+        });
+      } else {
+        document.head.querySelector('script[data-seo="contact-page"]')?.remove();
+        document.head.querySelector('script[data-seo="faq"]')?.remove();
+      }
+    };
+
+    if (pageMeta[normalizedPath] || !normalizedPath.startsWith('/projects/')) {
+      applySeo(undefined);
+      return;
     }
-    canonical.href = canonicalUrl;
 
-    setJsonLd('person', personSchema);
-    setJsonLd('website', websiteSchema);
+    const slug = normalizedPath.slice('/projects/'.length);
+    getProjectBySlug(slug).then((project) => {
+      if (!cancelled) applySeo(project);
+    });
 
-    if (project) {
-      setJsonLd('project', {
-        '@context': 'https://schema.org',
-        '@type': 'CreativeWork',
-        name: project.name,
-        description: project.description,
-        url: `${siteUrl}/projects/${project.slug}`,
-        image: project.image ? `${siteUrl}${project.image}` : undefined,
-        author: { '@type': 'Person', name: 'Vicky Narvare' },
-        creator: { '@type': 'Person', name: 'Vicky Narvare' },
-        keywords: project.tech.join(', '),
-        genre: project.category,
-      });
-      setJsonLd('breadcrumb', {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: `${siteUrl}/`,
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Projects',
-            item: `${siteUrl}/projects`,
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: project.name,
-            item: `${siteUrl}/projects/${project.slug}`,
-          },
-        ],
-      });
-    } else {
-      document.head.querySelector('script[data-seo="project"]')?.remove();
-      document.head.querySelector('script[data-seo="breadcrumb"]')?.remove();
-    }
-
-    if (normalizedPath === '/about') {
-      setJsonLd('about-page', {
-        '@context': 'https://schema.org',
-        '@type': 'AboutPage',
-        name: pageMeta['/about'].title,
-        description: pageMeta['/about'].description,
-        url: `${siteUrl}/about`,
-        mainEntity: personEntity,
-      });
-    } else {
-      document.head.querySelector('script[data-seo="about-page"]')?.remove();
-    }
-
-    if (normalizedPath === '/contact') {
-      setJsonLd('contact-page', {
-        '@context': 'https://schema.org',
-        '@type': 'ContactPage',
-        name: pageMeta['/contact'].title,
-        description: pageMeta['/contact'].description,
-        url: `${siteUrl}/contact`,
-        mainEntity: personEntity,
-      });
-      setJsonLd('faq', {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: faq.map((item) => ({
-          '@type': 'Question',
-          name: item.title,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: item.desc,
-          },
-        })),
-      });
-    } else {
-      document.head.querySelector('script[data-seo="contact-page"]')?.remove();
-      document.head.querySelector('script[data-seo="faq"]')?.remove();
-    }
+    return () => {
+      cancelled = true;
+    };
   }, [pathname]);
 
   return null;

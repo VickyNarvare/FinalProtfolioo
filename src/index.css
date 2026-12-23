@@ -6,31 +6,44 @@
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  /* Light: warm paper, forest green ink. */
-  --color-font: #102e24;
-  --color-font-muted: #46584d;
-  --color-font-light: #556759;
-  --color-background: #f1ecdd;
-  --color-background-secondary: #e8e1cf;
-  --color-background-card: #ebe5d5;
-  --color-border: #d2c8b2;
-  --color-border-primary: #8aa595;
-  --color-primary: #123d30;
-  --color-primary-dark: #0b2a21;
+  /* Light: fresh sage paper, deep carbon ink, rich emerald & teal accents. */
+  --color-font: #0c1411;
+  --color-font-muted: #41524b;
+  --color-font-light: #586a62;
+  --color-background: #f6faf8;
+  --color-background-secondary: #ebf2ee;
+  --color-background-card: #ffffff;
+  --color-border: #d4e0d9;
+  --color-border-primary: #9cb5a8;
+  --color-primary: #047857;
+  --color-primary-dark: #065f46;
+  --color-primary-foreground: #ffffff;
+  --color-secondary-accent: #0f766e;
+  --color-accent-soft: #e2f3ec;
 }
 
-/* Dark: deep forest surfaces, warm cream ink. */
+/* Dark: carbon black surfaces, crisp white ink, electric emerald mint & teal accents. */
 .dark {
-  --color-font: #f3eee1;
-  --color-font-muted: #c2cfc7;
-  --color-font-light: #9cafa4;
-  --color-background: #0b342a;
-  --color-background-secondary: #0f3d31;
-  --color-background-card: #0e3a2e;
-  --color-border: #2b5547;
-  --color-border-primary: #7e9f90;
-  --color-primary: #ede6d3;
-  --color-primary-dark: #dcd3bc;
+  --color-font: #fafafa;
+  --color-font-muted: #a1a1aa;
+  --color-font-light: #82828b;
+  --color-background: #09090b;
+  --color-background-secondary: #111214;
+  --color-background-card: #141618;
+  --color-border: #232529;
+  --color-border-primary: #3a3d45;
+  --color-primary: #34d399;
+  --color-primary-dark: #6ee7b7;
+  --color-primary-foreground: #051912;
+  --color-secondary-accent: #2dd4bf;
+  --color-accent-soft: #0c261d;
+}
+
+/* Skip layout/paint for off-screen project cards; `auto` keeps the last
+   rendered size so sticky positioning stays stable while scrolled away. */
+.project-card-contain {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
 }
 
 html {
@@ -42,13 +55,56 @@ html.dark {
   color-scheme: dark;
 }
 body {
-  background: var(--color-background);
+  background-color: var(--color-background);
+  background-image:
+    radial-gradient(
+      ellipse 70% 45% at 50% -12%,
+      color-mix(in srgb, var(--color-primary) 10%, transparent),
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 55% 40% at 88% -10%,
+      color-mix(in srgb, var(--color-secondary-accent) 7%, transparent),
+      transparent 60%
+    );
+  background-repeat: no-repeat;
   color: var(--color-font);
   font-family: var(--font-sans);
   line-height: 1.55;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+/* Architectural hairline grid overlay masked subtly behind the hero fold. */
+.hero-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--color-border) 68%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-border) 68%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 85% 75% at 50% 25%,
+    #000 12%,
+    transparent 78%
+  );
+  mask-image: radial-gradient(
+    ellipse 85% 75% at 50% 25%,
+    #000 12%,
+    transparent 78%
+  );
+}
+
+button,
+a {
+  touch-action: manipulation;
 }
 
 h1,
@@ -62,29 +118,115 @@ p {
   text-wrap: pretty;
 }
 
+/* Subtle custom scrollbars aligned with the active theme. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-primary);
+  border: 2px solid var(--color-background);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
 ::selection {
   background: var(--color-primary);
-  color: var(--color-background);
+  color: var(--color-primary-foreground);
 }
 :focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
 }
 
-/* A faint paper grain keeps the flat surfaces from feeling synthetic. */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 60;
-  opacity: 0.06;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+/* Crisp Linear/Supabase-inspired surface with subtle specular edge & mint hover ring. */
+.bento-card {
+  background: var(--color-background-card);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 1px 0 0 color-mix(in srgb, var(--color-font) 4%, transparent) inset;
+  transition:
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+.bento-card:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 50%, var(--color-border));
+  box-shadow:
+    0 1px 0 0 color-mix(in srgb, var(--color-primary) 24%, transparent) inset,
+    0 16px 38px -24px color-mix(in srgb, var(--color-primary) 38%, transparent);
+}
+
+/* Subtle radar pulse for the availability indicator. */
+@keyframes status-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-primary) 55%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-primary) 0%, transparent);
+  }
+}
+.status-dot {
+  animation: status-pulse 2.4s ease-in-out infinite;
+}
+
+/* Smooth edge-masked marquee for the technology strip. */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+.marquee-mask:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Emerald-to-teal headline flourish. */
+.text-gradient {
+  background-image: linear-gradient(
+    115deg,
+    var(--color-primary),
+    var(--color-secondary-accent)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
   }
   *,
   *::before,

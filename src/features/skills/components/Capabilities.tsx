@@ -12,7 +12,7 @@ export const Capabilities = () => (
     <Container>
       <SectionHeading
         label="Capabilities"
-        lines={['The work I take on.']}
+        lines={['The work I take on']}
         className="mb-8 md:mb-10"
       />
       <Reveal y={20}>

@@ -1,4 +1,4 @@
-import { FiArrowUpRight } from 'react-icons/fi';
+import { LuArrowLeft, LuArrowUpRight } from 'react-icons/lu';
 import { Link, useParams } from 'react-router';
 import { Button } from '../../../shared/components/Button';
 import { Container } from '../../../shared/components/Container';
@@ -15,15 +15,15 @@ export const ProjectDetailPage = () => {
   if (!project) {
     return (
       <Container className="pt-32 md:pt-40">
-        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-primary">
+        <p className="font-mono text-[11px] tracking-[0.12em] text-primary">
           404
         </p>
         <h1 className="mt-3 text-5xl font-semibold tracking-[-0.02em] md:text-7xl">
-          Project not found.
+          Project not found
         </h1>
         <Link
           to="/projects"
-          className="mt-6 inline-block font-mono text-[11px] uppercase tracking-[0.14em] text-primary underline-offset-4 hover:underline"
+          className="mt-6 inline-block font-mono text-[11px] tracking-[0.12em] text-primary underline-offset-4 hover:underline"
         >
           Browse all projects
         </Link>
@@ -49,14 +49,19 @@ export const ProjectDetailPage = () => {
       <article>
         <Link
           to="/projects"
-          className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-font-light transition-colors hover:text-primary"
+          className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-font-light transition-colors duration-150 hover:text-primary"
         >
-          <span aria-hidden="true">←</span> All projects
+          <LuArrowLeft
+            aria-hidden="true"
+            size={14}
+            className="transition-transform duration-150 group-hover:-translate-x-0.5"
+          />
+          All projects
         </Link>
 
         <Reveal as="header" className="mt-8 grid gap-8 md:grid-cols-12 md:items-end" y={22}>
           <div className="md:col-span-8">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-primary">
+            <p className="font-mono text-[11px] tracking-[0.12em] text-primary">
               {project.category}
             </p>
             <h1 className="mt-3 break-words text-[clamp(2.75rem,9vw,7rem)] font-semibold leading-[0.9] tracking-[-0.02em]">
@@ -85,7 +90,9 @@ export const ProjectDetailPage = () => {
         </Reveal>
 
         <Reveal as="figure" className="mt-10 md:mt-14" y={24}>
-          <ProjectPreview project={project} priority />
+          <div className="overflow-hidden rounded-xl border border-border bg-background-card shadow-sm">
+            <ProjectPreview project={project} priority />
+          </div>
         </Reveal>
 
         <Reveal
@@ -94,7 +101,7 @@ export const ProjectDetailPage = () => {
           y={20}
         >
           <div>
-            <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-font-light">
+            <dt className="font-mono text-[10px] tracking-[0.12em] text-font-light">
               Role
             </dt>
             <dd className="mt-2 text-sm text-font">
@@ -102,17 +109,17 @@ export const ProjectDetailPage = () => {
             </dd>
           </div>
           <div>
-            <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-font-light">
+            <dt className="font-mono text-[10px] tracking-[0.12em] text-font-light">
               Built with
             </dt>
             <dd className="mt-2 text-sm text-font">{project.tech.join(', ')}</dd>
           </div>
           <div>
-            <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-font-light">
+            <dt className="font-mono text-[10px] tracking-[0.12em] text-font-light">
               Status
             </dt>
             <dd className="mt-2 flex items-center gap-2 text-sm text-font">
-              <span className="size-1.5 bg-primary" aria-hidden="true" />
+              <span className="status-dot size-1.5 rounded-full bg-primary" aria-hidden="true" />
               {status}
             </dd>
           </div>
@@ -131,8 +138,8 @@ export const ProjectDetailPage = () => {
               >
                 The brief
               </h2>
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-font-light">
-                Context → approach
+              <p className="font-mono text-[10px] tracking-[0.12em] text-font-light">
+                Context · approach
               </p>
             </div>
 
@@ -141,7 +148,7 @@ export const ProjectDetailPage = () => {
                 <div className="flex items-start gap-3 md:col-span-4">
                   <span
                     aria-hidden="true"
-                    className="mt-0.5 flex size-7 shrink-0 items-center justify-center border border-border bg-background-card font-mono text-[10px] text-primary"
+                    className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-md border border-primary/25 bg-accent-soft font-mono text-[10px] font-semibold text-primary"
                   >
                     01
                   </span>
@@ -149,7 +156,7 @@ export const ProjectDetailPage = () => {
                     <h3 className="text-lg font-semibold tracking-tight md:text-xl">
                       The challenge
                     </h3>
-                    <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-font-light">
+                    <p className="mt-1 font-mono text-[10px] tracking-[0.12em] text-font-light">
                       What the product needed
                     </p>
                   </div>
@@ -163,7 +170,7 @@ export const ProjectDetailPage = () => {
                 <div className="flex items-start gap-3 md:col-span-4">
                   <span
                     aria-hidden="true"
-                    className="mt-0.5 flex size-7 shrink-0 items-center justify-center border border-border bg-background-card font-mono text-[10px] text-primary"
+                    className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-md border border-primary/25 bg-accent-soft font-mono text-[10px] font-semibold text-primary"
                   >
                     02
                   </span>
@@ -171,7 +178,7 @@ export const ProjectDetailPage = () => {
                     <h3 className="text-lg font-semibold tracking-tight md:text-xl">
                       The approach
                     </h3>
-                    <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-font-light">
+                    <p className="mt-1 font-mono text-[10px] tracking-[0.12em] text-font-light">
                       How I solved it
                     </p>
                   </div>
@@ -197,7 +204,7 @@ export const ProjectDetailPage = () => {
               >
                 Build notes
               </h2>
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-font-light">
+              <p className="font-mono text-[10px] tracking-[0.12em] text-font-light">
                 {project.challenges.length} problems ·{' '}
                 {project.challenges.length} fixes
               </p>
@@ -213,11 +220,11 @@ export const ProjectDetailPage = () => {
                     <div className="flex items-center gap-3">
                       <span
                         aria-hidden="true"
-                        className="flex size-7 shrink-0 items-center justify-center border border-border bg-background-card font-mono text-[10px] text-primary"
+                        className="flex size-7 shrink-0 items-center justify-center rounded-md border border-primary/25 bg-accent-soft font-mono text-[10px] font-semibold text-primary"
                       >
                         {String(challengeIndex + 1).padStart(2, '0')}
                       </span>
-                      <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-font-light">
+                      <h3 className="font-mono text-[11px] tracking-[0.12em] text-font-light">
                         Problem
                       </h3>
                     </div>
@@ -227,7 +234,7 @@ export const ProjectDetailPage = () => {
                   </div>
 
                   <div className="border-l-2 border-primary pl-5 md:col-span-7 md:pl-8">
-                    <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-primary">
+                    <h3 className="font-mono text-[11px] tracking-[0.12em] text-primary">
                       How I fixed it
                     </h3>
                     <p className="mt-4 leading-relaxed text-font-muted">
@@ -246,7 +253,7 @@ export const ProjectDetailPage = () => {
               <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">
                 What it does
               </h2>
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-font-light">
+              <span className="font-mono text-[10px] tracking-[0.12em] text-font-light">
                 {project.features.length} features
               </span>
             </div>
@@ -271,7 +278,7 @@ export const ProjectDetailPage = () => {
           className="mt-16 border-l-2 border-primary pl-6 md:mt-20 md:pl-8"
           y={20}
         >
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-primary">
+          <p className="font-mono text-[11px] tracking-[0.12em] text-primary">
             What I took away
           </p>
           <p className="mt-3 max-w-3xl text-2xl leading-snug tracking-tight md:text-3xl">
@@ -284,16 +291,16 @@ export const ProjectDetailPage = () => {
             to={`/projects/${next.slug}`}
             className="group mt-20 block border-t border-border py-8"
           >
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-font-light">
+            <span className="font-mono text-[11px] tracking-[0.12em] text-font-light">
               Next case study
             </span>
             <span className="mt-2 flex items-center justify-between gap-6">
               <span className="text-4xl font-semibold tracking-[-0.02em] transition-colors group-hover:text-primary md:text-6xl">
                 {next.name}
               </span>
-              <FiArrowUpRight
+              <LuArrowUpRight
                 aria-hidden="true"
-                className="shrink-0 text-font-light transition-[transform,color] duration-200 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-primary"
+                className="shrink-0 text-font-light transition-[transform,color] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
                 size={28}
               />
             </span>

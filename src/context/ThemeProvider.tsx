@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ThemeContext } from './ThemeContext';
 
 type Theme = 'light' | 'dark';
@@ -19,7 +19,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#0b342a' : '#f1ecdd');
+      ?.setAttribute('content', theme === 'dark' ? '#09090b' : '#f6faf8');
 
     try {
       localStorage.setItem('theme', theme);
@@ -28,12 +28,14 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     }
   }, [theme]);
 
-  const toggleTheme = () =>
-    setTheme((currentTheme) => (currentTheme === 'dark' ? 'light' : 'dark'));
+  const toggleTheme = useCallback(
+    () => setTheme((currentTheme) => (currentTheme === 'dark' ? 'light' : 'dark')),
+    []
+  );
+
+  const value = useMemo(() => ({ theme, toggleTheme }), [theme, toggleTheme]);
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
-      {children}
-    </ThemeContext.Provider>
+    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
   );
 };

@@ -5,7 +5,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#0b342a" />
+    <meta name="theme-color" content="#09090b" />
     <script>
       // Apply the saved theme before first paint to avoid a light flash.
       (() => {
@@ -14,7 +14,7 @@
           document.documentElement.classList.toggle('dark', dark);
           document
             .querySelector('meta[name="theme-color"]')
-            ?.setAttribute('content', dark ? '#0b342a' : '#f1ecdd');
+            ?.setAttribute('content', dark ? '#09090b' : '#f6faf8');
         } catch {
           document.documentElement.classList.add('dark');
         }

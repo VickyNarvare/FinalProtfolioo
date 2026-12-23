@@ -25,21 +25,24 @@ export const Accordion = ({
               aria-expanded={expanded}
               aria-controls={panelId}
               onClick={() => setOpen(expanded ? -1 : index)}
-              className="group flex w-full items-baseline gap-4 py-5 text-left"
+              className="group flex w-full cursor-pointer items-baseline gap-4 py-5 text-left"
             >
               {numbered && (
-                <span className="font-mono text-[10px] text-font-light">
+                <span className="font-mono text-[10px] font-semibold text-primary">
                   {String(index + 1).padStart(2, '0')}
                 </span>
               )}
-              <span className="flex-1 font-heading text-2xl font-medium tracking-tight transition-colors group-hover:text-primary md:text-3xl">
+              <span className="flex-1 font-heading text-2xl font-medium tracking-tight transition-colors duration-150 group-hover:text-primary md:text-3xl">
                 {item.title}
               </span>
               <span
-                className="font-mono text-lg text-primary"
+                className={cn(
+                  'inline-flex size-7 shrink-0 items-center justify-center rounded-md border border-border bg-background-card font-mono text-base leading-none text-primary transition-all duration-200',
+                  expanded && 'rotate-45 border-primary/40 bg-accent-soft'
+                )}
                 aria-hidden="true"
               >
-                {expanded ? '−' : '+'}
+                +
               </span>
             </button>
             <div
@@ -48,8 +51,8 @@ export const Accordion = ({
               aria-labelledby={buttonId}
               aria-hidden={!expanded}
               className={cn(
-                'grid transition-[grid-template-rows] duration-300',
-                expanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+                'grid transition-[grid-template-rows,opacity] duration-300 ease-out',
+                expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
               )}
             >
               <div className="overflow-hidden">
@@ -59,7 +62,7 @@ export const Accordion = ({
                     numbered && 'md:pl-10'
                   )}
                 >
-                  <p>{item.desc}</p>
+                  <p className="leading-relaxed">{item.desc}</p>
                   {item.detail && (
                     <p className="font-mono text-[11px] leading-relaxed text-font">
                       {item.detail}

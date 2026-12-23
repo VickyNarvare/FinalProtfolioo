@@ -3,7 +3,7 @@ import { Button } from '../shared/components/Button';
 
 export const NotFound = () => (
   <Container className="flex min-h-[75vh] flex-col justify-center pt-32 pb-16">
-    <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary">
+    <p className="font-mono text-xs tracking-[0.12em] text-primary">
       Error 404
     </p>
     <h1 className="mt-4 text-[20vw] font-semibold leading-[0.8] tracking-[-0.02em] md:text-[11vw]">
